@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $r$, does there exist a crossword grid with exactly $r$ complete non-attacking rook placements?",
+      "id": "positive-count-existence",
+      "lean_fragment": "∀ r : ℕ, 0 < r → ∃ n : ℕ, 0 < n ∧ ∃ white : Finset (CrosswordCell n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Padding a rectangular grid with black squares along its boundary preserves all its words and rook placements.",
+      "id": "square-grid-padding",
+      "lean_fragment": "abbrev CrosswordCell (n : ℕ) := Fin n × Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An across word is a maximal contiguous run of white squares in a row, and a down word is a maximal contiguous run of white squares in a column.",
+      "id": "across-and-down-words",
+      "lean_fragment": "∀ j : Fin n, min c.2 d.2 ≤ j → j ≤ max c.2 d.2 → (c.1, j) ∈ white",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete non-attacking rook placement is a subset of the white squares containing exactly one rook in every across and down word.",
+      "id": "complete-placement",
+      "lean_fragment": "rooks ⊆ white ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with exactly $r$ complete non-attacking rook placements",
+      "id": "exact-cardinality",
+      "lean_fragment": "crosswordRookCount white = r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd255e75cc124d2181dccf016a7be565631c9c7b",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every positive integer is the exact count of complete placements on some general crossword grid. Black edge padding lets the grid be square. TrureTuring gives a positive-count construction whose placements are indexed by the even row of the rook in a central down word.",
+      "credit": "Joel Brewster Lewis and Robert Won posed Question 4.2 in arXiv:2609.03081v1 (2026, p. 22) and observed that a block-diagonal construction multiplies counts. TrureTuring's CrosswordRookCounts.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 gives the subsequent existence proof. The second question asks for a characterization of all grids with a prescribed count.",
+      "motivation": "The across and down words form the two vertex classes of a bipartite graph. A white cell gives an edge, so the number of complete rook placements is the number of perfect matchings of this graph.",
+      "statement": "For every positive integer $r$, does there exist a crossword grid with exactly $r$ complete non-attacking rook placements? Equivalently, may such a grid be chosen square for each $r$? Padding a rectangular grid with black squares along its boundary preserves all its words and rook placements.",
+      "title": "Realizing positive crossword rook-placement counts (Lewis and Won, Question 4.2, first part)"
+    },
+    "zh": {
+      "contribution": "本题问每个正整数能否成为某个一般填字棋盘的完整车摆放数。沿边缘补黑格可将矩形延伸为正方形。TrureTuring 的正计数构造用中央纵向词段内车所在的偶数行索引所有完整摆放。",
+      "credit": "Joel Brewster Lewis 和 Robert Won 在 arXiv:2609.03081v1（2026 年，第 22 页）提出第 4.2 问，并指出对角分块构造可使计数相乘。后续存在性证明见 TrureTuring 提交 e06a13acafb2078b0f9de23b9d7aeb845b287ea0 的 CrosswordRookCounts.result。原文第二问另求全部给定计数棋盘的刻画。",
+      "motivation": "横向和纵向词段分别是二分图两侧的顶点，白格对应边。完整车摆放的数量就是该图的完美匹配数。",
+      "statement": "对每个正整数 $r$，是否都存在一个填字棋盘，恰有 $r$ 种完整的互不攻击的车摆放？等价地，能否对每个 $r$ 都选取一个正方形棋盘？在矩形棋盘的边缘补黑格成正方形，会保留所有词段和车摆放。",
+      "title": "Lewis 与 Won 第 4.2 问第一问：填字棋盘能否实现所有正整数车摆放数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-025144-C9C7-LewisWonCrosswordRookCounts",
+  "review_scope": {
+    "boundary_cases": "The value r = 1 is included and a one-white-cell board realizes it. The requested count is positive. All-black boards have exactly one complete placement, the empty set, by the same definition.",
+    "correspondence": {
+      "conclusion": "For each positive r there exists such a board with crosswordRookCount white = r, counting each eligible finite rook subset exactly once.",
+      "correspondence": "Each square board is a rectangular board. A rectangular witness embeds in a square of side max(m,n) by filling added cells with black, preserving all maximal white runs and the corresponding placement sets.",
+      "definitions": "Section 2 on p. 3 defines general black and white grids, their maximal horizontal and vertical white runs, and complete placements meeting each run exactly once. Inclusive all-white intervals identify these runs in Lean.",
+      "hypotheses": "The input count r is a positive natural number. The witness side n is positive, and its white cells are an arbitrary finite subset of Fin n × Fin n.",
+      "reviewer": "site-review-ommWB45hws-wqOaoQDd0o9JnKDpE88K4iiPsK1SdIMM",
+      "scope": "Question 4.2 first interrogative. The second interrogative asks for a characterization of the grids with a given count. Section 3.2 permutation grids have exactly one black square in every row and column, and Conjecture 3.10 concerns counts only on that class.",
+      "source_statement": "The first interrogative of Question 4.2 on p. 22 of Lewis and Won, arXiv:2609.03081v1, asks which positive integers r are attained as the number of rook placements on a crossword grid. The frozen source expresses the affirmative proposition for all positive r."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Finset.Powerset, Mathlib.Order.Fin.Basic and Mathlib.Data.Fintype.Prod. The later proof citation is separate from the target. The definitions follow Lewis and Won §2.",
+    "domains": "Positive natural r and positive natural side length n. Fin n × Fin n indexes a finite square grid, and every Finset of white cells determines the black complement.",
+    "nonvacuity": "For example r = 1 satisfies the premise. Each grid has finitely many rook subsets, including the candidate empty set, and the target requires an actual board with a specified cardinality for each positive input.",
+    "preparer": "site-publication-dd255e75cc124d2181dccf016a7be565631c9c7b",
+    "reviewer": "site-review-ommWB45hws-wqOaoQDd0o9JnKDpE88K4iiPsK1SdIMM",
+    "source_sha256": "82ffea23045ea1a3ff7a661426f14e4247a4c3a14dc1282f07da1be831a0ecd2",
+    "target_digest": "c8929db8280d1fb709023eeab7e2d09c21a85163f1d4799b1e43021e04026073"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joel Brewster Lewis",
+      "Robert Won"
+    ],
+    "locator": "arXiv:2609.03081v1, §4.2, Question 4.2, first interrogative, p. 22 (PDF page 22).",
+    "path": "README.md",
+    "prior_credit": "Lewis and Won formulate the question and show that putting two square grids in diagonally opposite blocks with black squares elsewhere multiplies their counts. TrureTuring's CrosswordRookCounts.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 proves existence for every natural count, with a separate grid for zero. The positive-count construction indexes all its placements by the even row occupied in the central down word.",
+    "revision": "dd255e75cc124d2181dccf016a7be565631c9c7b",
+    "sha256": "82ffea23045ea1a3ff7a661426f14e4247a4c3a14dc1282f07da1be831a0ecd2"
+  },
+  "source_digest": "82ffea23045ea1a3ff7a661426f14e4247a4c3a14dc1282f07da1be831a0ecd2",
+  "sources": {
+    "README.md": {
+      "sha256": "82ffea23045ea1a3ff7a661426f14e4247a4c3a14dc1282f07da1be831a0ecd2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Order.Fin.Basic\nimport Mathlib.Data.Fintype.Prod\n\n/-- A cell of a square crossword grid, indexed by row and column. -/\nabbrev CrosswordCell (n : ℕ) := Fin n × Fin n\n\n/-- Two cells lie in the same across word when their horizontal interval is white. -/\ndef crosswordSameAcross {n : ℕ} (white : Finset (CrosswordCell n))\n    (c d : CrosswordCell n) : Prop :=\n  c.1 = d.1 ∧\n    ∀ j : Fin n, min c.2 d.2 ≤ j → j ≤ max c.2 d.2 → (c.1, j) ∈ white\n\n/-- Two cells lie in the same down word when their vertical interval is white. -/\ndef crosswordSameDown {n : ℕ} (white : Finset (CrosswordCell n))\n    (c d : CrosswordCell n) : Prop :=\n  c.2 = d.2 ∧\n    ∀ i : Fin n, min c.1 d.1 ≤ i → i ≤ max c.1 d.1 → (i, c.2) ∈ white\n\n/-- A complete placement occupies exactly one white cell of every across and down word. -/\ndef crosswordCompletePlacement {n : ℕ} (white rooks : Finset (CrosswordCell n)) : Prop :=\n  rooks ⊆ white ∧\n    (∀ c ∈ rooks, ∀ d ∈ rooks, c ≠ d →\n      ¬ crosswordSameAcross white c d ∧ ¬ crosswordSameDown white c d) ∧\n    ∀ c ∈ white,\n      (∃ d ∈ rooks, crosswordSameAcross white c d) ∧\n      (∃ d ∈ rooks, crosswordSameDown white c d)\n\nopen Classical in\n/-- The number of complete non-attacking rook placements on the given crossword grid. -/\nnoncomputable def crosswordRookCount {n : ℕ} (white : Finset (CrosswordCell n)) : ℕ :=\n  (white.powerset.filter (fun rooks => crosswordCompletePlacement white rooks)).card\n\n/-- Lewis and Won, Question 4.2, first part: every positive count is attained. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 0 < r → ∃ n : ℕ, 0 < n ∧ ∃ white : Finset (CrosswordCell n),\n    crosswordRookCount white = r\n",
+    "state": "preparing",
+    "target_digest": "c8929db8280d1fb709023eeab7e2d09c21a85163f1d4799b1e43021e04026073"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "将横向和纵向词段分别作为二分图两侧的顶点，共享白格的词段相连。此问确定这类二分图的完美匹配数能取哪些正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The value r = 1 is included and a one-white-cell board realizes it. The requested count is positive. All-black boards have exactly one complete placement, the empty set, by the same definition.",
+        "correspondence": {
+          "conclusion": "For each positive r there exists such a board with crosswordRookCount white = r, counting each eligible finite rook subset exactly once.",
+          "correspondence": "Each square board is a rectangular board. A rectangular witness embeds in a square of side max(m,n) by filling added cells with black, preserving all maximal white runs and the corresponding placement sets.",
+          "definitions": "Section 2 on p. 3 defines general black and white grids, their maximal horizontal and vertical white runs, and complete placements meeting each run exactly once. Inclusive all-white intervals identify these runs in Lean.",
+          "hypotheses": "The input count r is a positive natural number. The witness side n is positive, and its white cells are an arbitrary finite subset of Fin n × Fin n.",
+          "reviewer": "site-review-ommWB45hws-wqOaoQDd0o9JnKDpE88K4iiPsK1SdIMM",
+          "scope": "Question 4.2 first interrogative. The second interrogative asks for a characterization of the grids with a given count. Section 3.2 permutation grids have exactly one black square in every row and column, and Conjecture 3.10 concerns counts only on that class.",
+          "source_statement": "The first interrogative of Question 4.2 on p. 22 of Lewis and Won, arXiv:2609.03081v1, asks which positive integers r are attained as the number of rook placements on a crossword grid. The frozen source expresses the affirmative proposition for all positive r."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Finset.Powerset, Mathlib.Order.Fin.Basic and Mathlib.Data.Fintype.Prod. The later proof citation is separate from the target. The definitions follow Lewis and Won §2.",
+        "domains": "Positive natural r and positive natural side length n. Fin n × Fin n indexes a finite square grid, and every Finset of white cells determines the black complement.",
+        "evidence": {
+          "audit_sha256": "ef28d9dddbd8aaa0b8c4dc1eb41d6164d4bf23f2c009ff3935c08d1a0a80e900",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9de1a62344cd34ed2adb3dc5032688ed08c97c5eb7ad614c3877ca6ab31bb4fb"
+        },
+        "nonvacuity": "For example r = 1 satisfies the premise. Each grid has finitely many rook subsets, including the candidate empty set, and the target requires an actual board with a specified cardinality for each positive input.",
+        "preparer": "site-publication-dd255e75cc124d2181dccf016a7be565631c9c7b",
+        "reviewer": "site-review-ommWB45hws-wqOaoQDd0o9JnKDpE88K4iiPsK1SdIMM",
+        "source_sha256": "82ffea23045ea1a3ff7a661426f14e4247a4c3a14dc1282f07da1be831a0ecd2",
+        "target_digest": "c8929db8280d1fb709023eeab7e2d09c21a85163f1d4799b1e43021e04026073"
+      },
       "source": {
         "authors": [
           "Joel Brewster Lewis",
@@ -35,7 +59,7 @@
         "revision": "dd255e75cc124d2181dccf016a7be565631c9c7b",
         "sha256": "82ffea23045ea1a3ff7a661426f14e4247a4c3a14dc1282f07da1be831a0ecd2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8929db8280d1fb709023eeab7e2d09c21a85163f1d4799b1e43021e04026073"
     }
   }

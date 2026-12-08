@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest input is 1. Zero is outside the question.",
+      "clause": "positive-count-existence",
+      "conclusion": "The next line requires crosswordRookCount white = r, which is exact existence.",
+      "definitions": "A grid is represented by its white cells along with a positive side length.",
+      "dependencies": "The statement uses the local definitions of cells and rook counts.",
+      "hypotheses": "The input hypothesis is 0 < r. The witness has 0 < n.",
+      "nonvacuity": "There are positive inputs and a 1 × 1 white board reaches count 1.",
+      "quantifiers": "The universal input r ranges over positive naturals. The existential grid is selected anew for each r.",
+      "scope_and_credit": "First interrogative of Lewis and Won's Question 4.2, p. 22. The later TrureTuring theorem covers every positive input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Square inputs are already witnesses and a positive side is available for the 1 × 1 boundary case.",
+      "clause": "square-grid-padding",
+      "conclusion": "The same placement count occurs on the padded square.",
+      "definitions": "All added cells are black. The white runs embed unchanged and each rook subset is carried bijectively to its image.",
+      "dependencies": "Uses the source definitions in §2 and the finite square cell type.",
+      "hypotheses": "The source allows arbitrary black cells in a general grid.",
+      "nonvacuity": "The construction applies to every rectangular layout, even with empty edge rows or columns.",
+      "quantifiers": "If an m × n witness exists, extend it to a square of side max(m,n). The reverse implication uses a square as a rectangle.",
+      "scope_and_credit": "The square witness is an equivalent formulation of existence under the authors' general grid definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inclusive endpoints handle singleton words and all edge cells.",
+      "clause": "across-and-down-words",
+      "conclusion": "The two relations detect membership in the same source word.",
+      "definitions": "A same-row interval of white cells is precisely the condition for both endpoints to belong to one maximal horizontal white run. Likewise vertically.",
+      "dependencies": "Only finite linear order and membership in the white-cell set are needed.",
+      "hypotheses": "The across relation also requires equal row indices, and the down relation requires equal column indices.",
+      "nonvacuity": "Every white cell belongs to one word of each kind and relates to itself in both.",
+      "quantifiers": "The across test quantifies over every column between the two cells. The down test exchanges row and column.",
+      "scope_and_credit": "Follows the across and down word definitions in Lewis and Won §2, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton word forces its sole cell. With no white words the empty rook subset is complete.",
+      "clause": "complete-placement",
+      "conclusion": "These conditions are equivalent to exactly one rook in every source word.",
+      "definitions": "The pair test and coverage use crosswordSameAcross and crosswordSameDown.",
+      "dependencies": "Uses the two local word relations.",
+      "hypotheses": "Each rook belongs to the white-cell set.",
+      "nonvacuity": "Distinct horizontal or vertical words separated by black cells can be covered independently of attacks along that line.",
+      "quantifiers": "The at-most-one condition checks each pair of distinct rooks. The coverage condition checks every white cell's across and down word.",
+      "scope_and_credit": "Matches the complete placements counted from §2 onward, including in Question 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer r = 1 is within scope and r = 0 is outside the input domain.",
+      "clause": "exact-cardinality",
+      "conclusion": "The equality asserts the exact number of placements, each counted once.",
+      "definitions": "Filtering the powerset by crosswordCompletePlacement selects the placement set, and Finset.card takes its size.",
+      "dependencies": "Uses Finset.powerset, Finset.filter, Finset.card and the local completeness predicate.",
+      "hypotheses": "White cells are allowed to have any layout in the square.",
+      "nonvacuity": "The filter tests both coverage and distinctness on a finite set.",
+      "quantifiers": "The powerset ranges over all possible rook subsets of the witness board.",
+      "scope_and_credit": "The paper's diagonal-block argument establishes multiplicativity. TrureTuring independently attains every positive count by a bijection with central rook positions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9de1a62344cd34ed2adb3dc5032688ed08c97c5eb7ad614c3877ca6ab31bb4fb",
+  "repository": "lean4human/L4H-20261208-025144-C9C7-LewisWonCrosswordRookCounts",
+  "reviewer_operation": "site-review-ommWB45hws-wqOaoQDd0o9JnKDpE88K4iiPsK1SdIMM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions include the universal positive-count input, existential grid, exact placement count, padding equivalence, definitions of both kinds of words and complete placements, and freedom of black-cell layout. The five clause records cover these in the Lean target. Under the §2 definitions each word is represented by any of its white cells, so pairwise exclusion and word coverage give exact-one occupancy in both directions. Padding with black cells preserves the words and induces a bijection on placements. The frozen first interrogative corresponds to the affirmative all-positive existence claim. The second interrogative and the permutation-only conjectures are separate questions in the paper.",
+  "source_digest": "82ffea23045ea1a3ff7a661426f14e4247a4c3a14dc1282f07da1be831a0ecd2",
+  "target_id": "proposition"
+}
