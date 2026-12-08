@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-025144-C9C7-LewisWonCrosswordRookCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $r$, does there exist a crossword grid with exactly $r$ complete non-attacking rook placements? Equivalently, may such a grid be chosen square for each $r$? Padding a rectangular grid with black squares along its boundary preserves all its words and rook placements.",
+          "title": "Realizing positive crossword rook-placement counts (Lewis and Won, Question 4.2, first part)",
+          "value": "The question asks which positive integers occur as the number of perfect matchings of a bipartite graph formed by the across and down words of a crossword grid."
+        },
+        "zh": {
+          "statement": "对每个正整数 $r$，是否都存在一个填字棋盘，恰有 $r$ 种完整的互不攻击的车摆放？等价地，能否对每个 $r$ 都选取一个正方形棋盘？在矩形棋盘的边缘补黑格成正方形，会保留所有词段和车摆放。",
+          "title": "Lewis 与 Won 第 4.2 问第一问：填字棋盘能否实现所有正整数车摆放数",
+          "value": "将横向和纵向词段分别作为二分图两侧的顶点，共享白格的词段相连。此问确定这类二分图的完美匹配数能取哪些正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "arXiv:2609.03081v1, §4.2, Question 4.2, first interrogative, p. 22 (PDF page 22).",
+        "path": "README.md",
+        "prior_credit": "Lewis and Won formulate the question and show that putting two square grids in diagonally opposite blocks with black squares elsewhere multiplies their counts. TrureTuring's CrosswordRookCounts.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 proves existence for every natural count, with a separate grid for zero. The positive-count construction indexes all its placements by the even row occupied in the central down word.",
+        "revision": "dd255e75cc124d2181dccf016a7be565631c9c7b",
+        "sha256": "82ffea23045ea1a3ff7a661426f14e4247a4c3a14dc1282f07da1be831a0ecd2"
+      },
+      "state": "preparing",
+      "target_digest": "c8929db8280d1fb709023eeab7e2d09c21a85163f1d4799b1e43021e04026073"
+    }
+  }
 }
